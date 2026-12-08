@@ -8,5 +8,17 @@
  * @author alaa_
  */
 public class Job {
+    private int jobID;
+    private String title;
+    private String description;
+    private String requirements;
+    private String salary;
     
+    public Job(int jobID, String title, String description, String requirements, String salary){
+        this.jobID = jobID;
+        this.title = title;
+        this.description = description;
+        this.requirements = requirements;
+        this.salary = salary;
+    }
 }

@@ -9,28 +9,75 @@
  */
 
 import java.util.Scanner;
+import java.util.Date;
 public class Main {
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-        System.out.println("Enter the job details: "
-                + "\nFormat should be jobID*title*description*requirements*salary"
-                + "\n if more then on requirement add ',' between them");
-        String details = input.nextLine();
-        Employer employer = new Employer(8, "Alaa");
-        
-        System.out.println("---------------------------------------------");
-        try{
-            Job job = employer.addJob(details);
-            System.out.println("Job was added successfully");
-            System.out.println("ID: " + job.getjobId());
-            System.out.println("Title: " + job.getTitle());
-            System.out.println("Description: " + job.getDescription());
-            System.out.println("Requirements: " + job.getRequirements());
-            System.out.println("Salary: " + job.getSalary());
-        }
-        catch(IllegalArgumentException e){
-            System.out.println("Error: " + e.getMessage());
+
+        System.out.println("Are you:");
+        System.out.println("1. Employer");
+        System.out.println("2. Applicant");
+        int userType = Integer.parseInt(input.nextLine());
+
+        if (userType == 1) {
+            Employer employer = new Employer(8, "Alaa");
+            int choice = 0;
+
+            while (choice != 4) {
+                System.out.println("--------------------------------");
+                System.out.println("1. Add job");
+                System.out.println("2. Schedule interview");
+                System.out.println("3. Request differentiate");
+                System.out.println("4. Exit");
+                choice = Integer.parseInt(input.nextLine());
+                
+                System.out.println("--------------------------------");
+                if (choice == 1) {
+                    System.out.println("Enter the job details:"
+                            + "\nFormat should be jobID*title*description*requirements*salary"
+                            + "\nIf more than one requirement, add ',' between them");
+                    String details = input.nextLine();
+                    try {
+                        Job job = employer.addJob(details);
+                        System.out.println("Job was added successfully");
+                        System.out.println("ID: " + job.getjobId());
+                        System.out.println("Title: " + job.getTitle());
+                        System.out.println("Description: " + job.getDescription());
+                        System.out.println("Requirements: " + job.getRequirements());
+                        System.out.println("Salary: " + job.getSalary());
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Error: " + e.getMessage());
+                    }
+
+                } else if (choice == 2) {
+                    System.out.println("Enter applicant ID:");
+                    int applicantID = Integer.parseInt(input.nextLine());
+                    System.out.println("Enter interview date (yyyy-MM-dd):");
+                    Date date = java.sql.Date.valueOf(input.nextLine());
+                    employer.scheduleInterview(applicantID, date);   
+                    System.out.println("Interview scheduled");
+
+                } else if (choice == 3) {
+                    System.out.println("Enter job ID:");
+                    int jobID = Integer.parseInt(input.nextLine());
+                    employer.requestDifferentiate(jobID);   
+                    System.out.println("Differentiate requested");
+                }
+            }
+
+        } else if (userType == 2) {
+            System.out.println("Enter your applicant ID:");
+            int applicantID = Integer.parseInt(input.nextLine());
+            System.out.println("Enter your CV:");
+            String cv = input.nextLine();
+
+            Applicant applicant = new Applicant(applicantID, cv);   
+            applicant.applyForJob(applicantID, cv);                 
+            System.out.println("Application submitted");
+
+        } else {
+            System.out.println("Invalid choice");
         }
     }
     

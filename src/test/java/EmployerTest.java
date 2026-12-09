@@ -98,7 +98,9 @@ public class EmployerTest {
     
     
     
-    // method schedule interview
+    /**
+     * Test of addJob method, of class Employer.
+     */
     @Test
     public void testScheduleInterviewGoodDate(){
         Interview interview = Employer.scheduleInterview(101, goodDate);

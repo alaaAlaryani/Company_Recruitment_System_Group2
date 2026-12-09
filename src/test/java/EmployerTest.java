@@ -103,13 +103,13 @@ public class EmployerTest {
      */
     @Test
     public void testScheduleInterviewGoodDate(){
-        Interview interview = Employer.scheduleInterview(101, goodDate);
+        Interview interview = Employer.scheduleInterview(1, goodDate);
         assertNotNull(interview);
     }
     
     @Test
     public void testScheduleInterviewOldDate(){
-        Interview interview = Employer.scheduleInterview(101, oldDate);
+        Interview interview = Employer.scheduleInterview(2, oldDate);
         assertNull(interview);
     }
     

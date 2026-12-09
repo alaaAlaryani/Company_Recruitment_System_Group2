@@ -71,7 +71,7 @@ public class Main {
                         System.out.println("Enter job ID:");
                         int jobID = Integer.parseInt(input.nextLine());
                         employer.requestDifferentiate(jobID);
-                        System.out.println("Differentiate requested successfully for " + jobID);
+                        System.out.println("Differentiate requested successfully for " + jobID + " (jobID)");
                     }
                 }
 

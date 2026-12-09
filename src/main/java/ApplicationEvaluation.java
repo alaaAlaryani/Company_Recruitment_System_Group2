@@ -36,7 +36,7 @@ public class ApplicationEvaluation {
     
     public void differentiate(){
         String jobRequirements = Job.getRequirementsByID(jobID);
-        if (jobRequirements == null || jobRequirements.trim().isEmpty()) {
+        if (jobRequirements == null || jobRequirements.isEmpty()) {
             System.out.println("Job not found or has no requirements!");
             return;
         }
@@ -49,14 +49,10 @@ public class ApplicationEvaluation {
 
             for (String requirement : requirements) {
 
-                if (app.getCv().toLowerCase().contains(
-                        requirement.trim().toLowerCase())) {
+                if (app.getCv().toLowerCase().contains(requirement.toLowerCase()))
                     matchingCount++;
-                }
             }
-
-            double percentage =
-                    (double) matchingCount / requirements.length * 100;
+            double percentage =(double) matchingCount / requirements.length * 100;
 
             app.setMatchingPercentage(percentage);
 

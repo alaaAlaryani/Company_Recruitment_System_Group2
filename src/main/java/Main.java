@@ -11,9 +11,13 @@
 import java.util.Scanner;
 public class Main {
 
-    
     public static void main(String[] args) {
-        
+        Scanner input = new Scanner(System.in);
+        System.out.println("Enter a job details: "
+                + "\nFromat should be jobID*title*description*requirements*salary");
+        String details = input.next();
+        Employer employer = new Employer(8, "Alaa");
+        employer.addJob(details);
     }
     
 }

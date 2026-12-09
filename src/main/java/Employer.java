@@ -1,3 +1,6 @@
+
+import java.util.Date;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
@@ -29,4 +32,9 @@ public class Employer {
                 parts[3].trim(), parts[4].trim());
         return job;
     }
+    
+    public static Interview scheduleInterview(int applicantID, Date date){
+        return Interview.createInterview(applicantID, date);
+    }
+    
 }

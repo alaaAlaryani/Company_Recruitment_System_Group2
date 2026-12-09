@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/UnitTests/JUnit5TestClass.java to edit this template
  */
 
+import java.util.Date;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -17,6 +18,8 @@ import static org.junit.jupiter.api.Assertions.*;
 public class EmployerTest {
     
     public Employer employer;
+    public Date goodDate;
+    public Date oldDate;
     
     public EmployerTest() {
     }
@@ -32,6 +35,10 @@ public class EmployerTest {
     @BeforeEach
     public void setUp() {
         employer = new Employer(5, "Alaa");
+        int oneDay = 24*60*60*1000;
+        
+        goodDate = new Date(System.currentTimeMillis() + oneDay);
+        oldDate = new Date(System.currentTimeMillis() - oneDay);
     }
     
     @AfterEach
@@ -69,6 +76,19 @@ public class EmployerTest {
             //assertEquals()
         }
         
+    }
+    
+    // method schedule interview
+    @Test
+    public void testScheduleInterviewGoodDate(){
+        Interview interview = Employer.scheduleInterview(101, goodDate);
+        assertNotNull(interview);
+    }
+    
+    @Test
+    public void testScheduleInterviewOldDate(){
+        Interview interview = Employer.scheduleInterview(101, oldDate);
+        assertNull(interview);
     }
     
     

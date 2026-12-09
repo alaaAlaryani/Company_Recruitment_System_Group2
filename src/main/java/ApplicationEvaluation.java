@@ -15,6 +15,12 @@ public class ApplicationEvaluation {
     private int jobID;
     private Date evaluationDate;
     
+    
+    public ApplicationEvaluation(int evaluationID, int jobID) {
+    this.evaluationID = evaluationID;
+    this.jobID = jobID;
+    this.evaluationDate = new Date();
+}
     public void differeniate(List<Application> applications){
         String[] requirements = Job.getRequirementsByID(jobID).split(",");
 

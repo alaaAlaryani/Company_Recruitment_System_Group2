@@ -89,7 +89,7 @@ public class EmployerTest {
     @Test
     public void testAddJob_wrongFormat(){
         try{
-            employer.addJob("Math teacher");
+            employer.addJob("Math teacher"); //only title
         }
         catch(IllegalArgumentException e){
             assertEquals("Format should be: jobID*title*description*requirements*salary", e.getMessage());
@@ -99,7 +99,7 @@ public class EmployerTest {
     
     
     /**
-     * Test of addJob method, of class Employer.
+     * Test of scheduleInterview method, of class Employer.
      */
     @Test
     public void testScheduleInterviewGoodDate(){

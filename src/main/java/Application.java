@@ -16,7 +16,7 @@ public class Application {
     private String cv;
     private String status;
     private double matchingPercentage;
-    private static List<Application> applications = new ArrayList<>();
+    public static List<Application> applications = new ArrayList<>();
 
     public Application(int applicationID, int applicantID,int jobID, String cv) {
         this.applicationID = applicationID;

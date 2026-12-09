@@ -18,6 +18,16 @@ public class Main {
     public static void main(String[] args) throws FileNotFoundException {
         Scanner input = new Scanner(new File("input.txt"));
         int userType = 0;
+        
+        /**
+        * data to help for implementation:
+        */
+        Application application1  = new Application(1, 1,1, "Bachelor in Mathematics,3 years experience");
+        Application application2  = new Application(2, 2,1, "English language, teaching license");
+        Application application3  = new Application(3, 3,1, "3 years experience, English language");
+        Application application4  = new Application(4, 4,1, "Bachelor in Mathematics,3 years experience, English language, teaching license");
+        Application application5  = new Application(5, 5,1, "English language");
+        
 
         while (userType != 3) {
             System.out.println("================================");
@@ -72,6 +82,10 @@ public class Main {
                         int jobID = Integer.parseInt(input.nextLine());
                         employer.requestDifferentiate(jobID);
                         System.out.println("Differentiate requested successfully for " + jobID + " (jobID)");
+                        System.out.println("List of applicant and their status: ");
+                        for (Application application : Application.getApplications()){
+                            System.out.println("Applicant ID: "+application.getApplicantID() +" Status: "+ application.getStatus());
+                        }
                     }
                 }
 

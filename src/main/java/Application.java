@@ -23,4 +23,52 @@ public class Application {
         this.status = "Pending";
         this.matchingPercentage = 0.0;
     }
+    
+    public int getApplicationID() {
+        return applicationID;
+    }
+
+    public void setApplicationID(int applicationID) {
+        this.applicationID = applicationID;
+    }
+
+    public int getApplicantID() {
+        return applicantID;
+    }
+
+    public void setApplicantID(int applicantID) {
+        this.applicantID = applicantID;
+    }
+
+    public int getJobID() {
+        return jobID;
+    }
+
+    public void setJobID(int jobID) {
+        this.jobID = jobID;
+    }
+
+    public String getCv() {
+        return cv;
+    }
+
+    public void setCv(String cv) {
+        this.cv = cv;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public double getMatchingPercentage() {
+        return matchingPercentage;
+    }
+
+    public void setMatchingPercentage(double matchingPercentage) {
+        this.matchingPercentage = matchingPercentage;
+    }
 }

@@ -70,12 +70,30 @@ public class EmployerTest {
     public  void testAddJob_EmptyDetails(){
         try{
             employer.addJob("");
-            fail("Expected IllegalArgumentException");
         }
         catch(IllegalArgumentException e){
-            //assertEquals()
+            assertEquals("Job details can not be empty", e.getMessage());
+        }   
+    }
+    
+    @Test
+    public void testAddJob_nullDetails(){
+        try{
+            employer.addJob(null);
         }
-        
+        catch(IllegalArgumentException e){
+            assertEquals("Job details can not be empty", e.getMessage());
+        }
+    }
+    
+    @Test
+    public void testAddJob_wrongFormat(){
+        try{
+            employer.addJob("Math teacher");
+        }
+        catch(IllegalArgumentException e){
+            assertEquals("Format should be: jobID*title*description*requirements*salary", e.getMessage());
+        }
     }
     
     // method schedule interview

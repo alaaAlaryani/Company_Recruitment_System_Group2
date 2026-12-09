@@ -1,0 +1,75 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/UnitTests/JUnit5TestClass.java to edit this template
+ */
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ *
+ * @author alaa_
+ */
+public class EmployerTest {
+    
+    public Employer employer;
+    
+    public EmployerTest() {
+    }
+    
+    @BeforeAll
+    public static void setUpClass() {
+    }
+    
+    @AfterAll
+    public static void tearDownClass() {
+    }
+    
+    @BeforeEach
+    public void setUp() {
+        employer = new Employer(5, "Alaa");
+    }
+    
+    @AfterEach
+    public void tearDown() {
+    }
+
+    /**
+     * Test of addJob method, of class Employer.
+     */
+    @Test
+    public void testAddJob_NotNull() {
+        Job job = employer.addJob("5*math teacher*teach math to high school student"
+                + "*Bechelor in mathematics*7500");
+        assertNotNull(job);
+    }
+    
+    @Test
+    public void testAddJob_CorrectPlace(){
+        Job job = employer.addJob("5*math teacher*teach math to high school student"
+                + "*Bechelor in mathematics*7500");
+        assertEquals(5,job.getjobId());
+        assertEquals("math teacher",job.getTitle());
+        assertEquals("teach math to high school student",job.getDescription());
+        assertEquals("Bechelor in mathematics",job.getRequirements());
+        assertEquals("7500",job.getSalary());
+    }
+    
+    @Test
+    public  void testAddJob_EmptyDetails(){
+        try{
+            employer.addJob("");
+            fail("Expected IllegalArgumentException");
+        }
+        catch(IllegalArgumentException e){
+            //assertEquals()
+        }
+        
+    }
+    
+    
+}

@@ -11,7 +11,22 @@ public class Employer {
     private int employerID;
     private String name;
     
-    /*public Job addJob(String details){
+    public Employer(int employerID, String name){
+        this.employerID = employerID;
+        this.name = name;
+    }
+    
+    public Job addJob(String details){
+        if(details == null || details.trim().isEmpty()){
+            throw new IllegalArgumentException("Job details can not be empty");
+        }
         
-    }*/
+        String[] parts = details.split("\\*");
+        if(parts.length != 5){
+            throw new IllegalArgumentException("Format should be: jobID*title*description*requirements*salary");
+        }
+        Job job = new Job(Integer.parseInt(parts[0].trim()), parts[1].trim(), parts[2].trim(), 
+                parts[3].trim(), parts[4].trim());
+        return job;
+    }
 }

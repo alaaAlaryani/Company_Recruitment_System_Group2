@@ -21,4 +21,24 @@ public class Job {
         this.requirements = requirements;
         this.salary = salary;
     }
+    
+    public int getjobId(){
+        return jobID;
+    }
+    
+    public String getTitle(){
+        return title;
+    }
+    
+    public String getDescription(){
+        return description;
+    }
+    
+    public String getRequirements(){
+        return requirements;
+    }
+    
+    public String getSalary(){
+        return salary;
+    }
 }

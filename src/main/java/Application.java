@@ -7,6 +7,8 @@
  *
  * @author donno
  */
+import java.util.*;
+
 public class Application {
     private int applicationID;
     private int applicantID;
@@ -14,6 +16,7 @@ public class Application {
     private String cv;
     private String status;
     private double matchingPercentage;
+    private static List<Application> applications = new ArrayList<>();
 
     public Application(int applicationID, int applicantID,int jobID, String cv) {
         this.applicationID = applicationID;
@@ -22,8 +25,12 @@ public class Application {
         this.cv = cv;
         this.status = "Pending";
         this.matchingPercentage = 0.0;
+        applications.add(this);
     }
     
+    public static List<Application> getApplications() {
+    return applications;
+}
     public int getApplicationID() {
         return applicationID;
     }

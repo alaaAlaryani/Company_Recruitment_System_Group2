@@ -1,5 +1,6 @@
 
 import java.util.Date;
+import java.util.List;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -37,4 +38,10 @@ public class Employer {
         return Interview.createInterview(applicantID, date);
     }
     
+    public List<Application> requestDifferentiate(int jobID){
+        ApplicationEvaluation evaluation =new ApplicationEvaluation(1, jobID);
+        evaluation.differentiate();
+
+        return evaluation.compareApplicants(jobID);
+    }
 }

@@ -20,8 +20,21 @@ public class ApplicationEvaluation {
     this.evaluationID = evaluationID;
     this.jobID = jobID;
     this.evaluationDate = new Date();
-}
-    public void differentiate(List<Application> applications){
+    }
+    
+    public List<Application> compareApplicants(int jobID){
+        List<Application> jobApplications = new ArrayList<>();
+
+        for (Application app : Application.getApplications()) {
+            if (app.getJobID() == jobID)
+                jobApplications.add(app);
+        }
+
+        return jobApplications;
+    }
+    
+    
+    public void differentiate(){
         String jobRequirements = Job.getRequirementsByID(jobID);
         if (jobRequirements == null || jobRequirements.trim().isEmpty()) {
             System.out.println("Job not found or has no requirements!");
@@ -29,7 +42,7 @@ public class ApplicationEvaluation {
         }
 
         String[] requirements = jobRequirements.split(",");
-
+        List<Application> applications =compareApplicants(jobID);
         for (Application app : applications) {
 
             int matchingCount = 0;

@@ -63,13 +63,15 @@ public class Main {
                         System.out.println("Enter interview date (yyyy-MM-dd):");
                         Date date = java.sql.Date.valueOf(input.nextLine());
                         employer.scheduleInterview(applicantID, date);
-                        System.out.println("Interview scheduled");
+                        System.out.println("Interview successfully scheduled");
+                        System.out.println("Applicant ID: " + employer.getEmployerId());
+                        System.out.println("Interview date (yyyy-MM-dd): " + date);
 
                     } else if (choice == 3) {
                         System.out.println("Enter job ID:");
                         int jobID = Integer.parseInt(input.nextLine());
                         employer.requestDifferentiate(jobID);
-                        System.out.println("Differentiate requested");
+                        System.out.println("Differentiate requested successfully for " + jobID);
                     }
                 }
 
@@ -81,7 +83,9 @@ public class Main {
 
                 Applicant applicant = new Applicant(applicantID, cv);
                 applicant.applyForJob(applicantID, cv);
-                System.out.println("Application submitted");
+                System.out.println("Application submitted successfully");
+                System.out.println("Applicant ID: " + applicant.getApplicantID());
+                System.out.println("CV: " + applicant.getCV());
 
             } else if (userType != 3) {
                 System.out.println("Invalid choice");

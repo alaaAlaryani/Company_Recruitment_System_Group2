@@ -20,6 +20,14 @@ public class Employer {
         this.name = name;
     }
     
+    public int getEmployerId(){
+        return employerID;
+    }
+    
+    public String getName(){
+        return name;
+    }
+    
     public Job addJob(String details){
         if(details == null || details.trim().isEmpty()){
             throw new IllegalArgumentException("Job details can not be empty");

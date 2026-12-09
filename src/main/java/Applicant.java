@@ -10,6 +10,15 @@ public class Applicant {
         this.applicantID = applicantID;
         this.cv = cv;
     }
+    
+    public int getApplicantID(){
+        return applicantID;
+    }
+    
+    public String getCV(){
+        return cv;
+    }
+    
     public void addSelectedJob(Job job) {
         selectedJobs.add(job);
     }

@@ -43,23 +43,23 @@ public class ApplicationEvaluation {
 
         String[] requirements = jobRequirements.split(",");
         List<Application> applications =compareApplicants(jobID);
-        for (Application app : applications) {
+        for (Application application : applications) {
 
             int matchingCount = 0;
 
             for (String requirement : requirements) {
 
-                if (app.getCv().toLowerCase().contains(requirement.toLowerCase()))
+                if (application.getCv().toLowerCase().contains(requirement.toLowerCase()))
                     matchingCount++;
             }
             double percentage =(double) matchingCount / requirements.length * 100;
 
-            app.setMatchingPercentage(percentage);
+            application.setMatchingPercentage(percentage);
 
             if (percentage > 30) {
-                app.setStatus("Accepted");
+                application.setStatus("Accepted");
             } else {
-                app.setStatus("Rejected");
+                application.setStatus("Rejected");
             }
         }
     }

@@ -21,8 +21,14 @@ public class ApplicationEvaluation {
     this.jobID = jobID;
     this.evaluationDate = new Date();
 }
-    public void differeniate(List<Application> applications){
-        String[] requirements = Job.getRequirementsByID(jobID).split(",");
+    public void differentiate(List<Application> applications){
+        String jobRequirements = Job.getRequirementsByID(jobID);
+        if (jobRequirements == null || jobRequirements.trim().isEmpty()) {
+            System.out.println("Job not found or has no requirements!");
+            return;
+        }
+
+        String[] requirements = jobRequirements.split(",");
 
         for (Application app : applications) {
 

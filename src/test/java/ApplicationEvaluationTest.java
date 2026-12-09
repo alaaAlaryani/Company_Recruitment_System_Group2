@@ -16,6 +16,8 @@ import static org.junit.Assert.*;
  * @author donno
  */
 public class ApplicationEvaluationTest {
+    private Job job;
+    private ApplicationEvaluation evaluation;
     
     public ApplicationEvaluationTest() {
     }
@@ -30,6 +32,10 @@ public class ApplicationEvaluationTest {
     
     @Before
     public void setUp() {
+        Application.getApplications().clear();
+
+        job = new Job(101, "Software Developer","Develop software","Java, Python, SQL, HTML", "8000");
+        evaluation = new ApplicationEvaluation(1, 101);
     }
     
     @After
@@ -44,7 +50,7 @@ public class ApplicationEvaluationTest {
         System.out.println("differentiate");
         List<Application> applications = null;
         ApplicationEvaluation instance = null;
-        instance.differentiate(applications);
+        instance.differentiate();
         // TODO review the generated test code and remove the default call to fail.
         fail("The test case is a prototype.");
     }

@@ -45,8 +45,7 @@ public class ApplicantTest {
 
         applicant.applyForJob(101, "Java, SQL");
 
-        assertEquals(initialSize + 1,
-                Application.getApplications().size());
+        assertEquals(initialSize + 1, Application.getApplications().size());
     }
 
     @Test
@@ -59,8 +58,7 @@ public class ApplicantTest {
 
         applicant.applyForJob(101, "Java, SQL");
 
-        assertEquals(initialSize + 2,
-                Application.getApplications().size());
+        assertEquals(initialSize + 2, Application.getApplications().size());
     }
 
     @Test

@@ -20,14 +20,6 @@ public class Main {
         Scanner input = new Scanner(new File("input.txt"));
         int userType = 0;
         PrintWriter output = new PrintWriter(new File("output.txt"));
-        /**
-        * data to help for implementation:
-        */
-        Application application1  = new Application(1, 1,1, "Bachelor in Mathematics,3 years experience");
-        Application application2  = new Application(2, 2,1, "English language, teaching license");
-        Application application3  = new Application(3, 3,1, "3 years experience, English language");
-        Application application4  = new Application(4, 4,1, "Bachelor in Mathematics,3 years experience, English language, teaching license");
-        Application application5  = new Application(5, 5,1, "English language");
         
 
         while (userType != 3) {

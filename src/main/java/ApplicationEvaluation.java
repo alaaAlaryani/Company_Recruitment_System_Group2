@@ -37,8 +37,8 @@ public class ApplicationEvaluation {
     public void differentiate(){
         String jobRequirements = Job.getRequirementsByID(jobID);
         if (jobRequirements == null || jobRequirements.isEmpty()) {
-            System.out.println("Job not found or has no requirements!");
-            return;
+            throw new IllegalArgumentException(
+            "Job not found or has no requirements");
         }
 
         String[] requirements = jobRequirements.split(",");

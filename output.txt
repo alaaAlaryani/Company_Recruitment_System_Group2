@@ -1,0 +1,83 @@
+================================
+Are you:
+1. Employer
+2. Applicant
+3. Exit
+Enter your applicant ID:
+Enter your CV:
+Application submitted successfully
+Applicant ID: 101
+CV: Bachelor in Mathematics, 3 years teaching experience
+================================
+Are you:
+1. Employer
+2. Applicant
+3. Exit
+--------------------------------
+1. Add job
+2. Schedule interview
+3. Request differentiate
+4. Back
+--------------------------------
+Enter the job details:
+Format should be jobID*title*description*requirements*salary
+If more than one requirement, add ',' between them
+Job was added successfully
+ID: 1
+Title: Math Teacher
+Description: Teach math to high school students
+Requirements: Bachelor in Mathematics,3 years experience, English language, teaching license
+Salary: 9000
+--------------------------------
+1. Add job
+2. Schedule interview
+3. Request differentiate
+4. Back
+--------------------------------
+Enter the job details:
+Format should be jobID*title*description*requirements*salary
+If more than one requirement, add ',' between them
+Error: Format should be: jobID*title*description*requirements*salary
+--------------------------------
+1. Add job
+2. Schedule interview
+3. Request differentiate
+4. Back
+--------------------------------
+Enter applicant ID:
+Enter interview date (yyyy-MM-dd):
+Interview successfully scheduled
+Applicant ID: 8
+Interview date (yyyy-MM-dd): 2026-12-20
+--------------------------------
+1. Add job
+2. Schedule interview
+3. Request differentiate
+4. Back
+--------------------------------
+Enter job ID:
+Differentiate requested successfully for 1 (jobID)
+List of applicant and their status: 
+Applicant ID: 1 Status: Accepted
+Applicant ID: 2 Status: Rejected
+Applicant ID: 3 Status: Accepted
+Applicant ID: 4 Status: Accepted
+Applicant ID: 5 Status: Rejected
+--------------------------------
+1. Add job
+2. Schedule interview
+3. Request differentiate
+4. Back
+--------------------------------
+================================
+Are you:
+1. Employer
+2. Applicant
+3. Exit
+Invalid choice
+================================
+Are you:
+1. Employer
+2. Applicant
+3. Exit
+Goodbye

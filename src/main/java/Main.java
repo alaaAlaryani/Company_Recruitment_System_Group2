@@ -107,6 +107,7 @@ public class Main {
             }
         }
         output.println("Goodbye");
+        output.close();
     }
 
 }

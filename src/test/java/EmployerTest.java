@@ -50,6 +50,7 @@ public class EmployerTest {
      */
     @Test
     public void testAddJob_NotNull() {
+        System.out.println("addJob: Not Null");
         Job job = employer.addJob("5*math teacher*teach math to high school student"
                 + "*Bechelor in mathematics*7500");
         assertNotNull(job);
@@ -57,6 +58,7 @@ public class EmployerTest {
     
     @Test
     public void testAddJob_CorrectPlace(){
+         System.out.println("addJob: Correct place");
         Job job = employer.addJob("5*math teacher*teach math to high school student"
                 + "*Bechelor in mathematics*7500");
         assertEquals(5,job.getjobId());
@@ -68,6 +70,7 @@ public class EmployerTest {
     
     @Test
     public  void testAddJob_EmptyDetails(){
+         System.out.println("addJob: Empty details");
         try{
             employer.addJob("");
         }
@@ -78,6 +81,7 @@ public class EmployerTest {
     
     @Test
     public void testAddJob_nullDetails(){
+         System.out.println("addJob: Null details");
         try{
             employer.addJob(null);
         }
@@ -88,6 +92,7 @@ public class EmployerTest {
     
     @Test
     public void testAddJob_wrongFormat(){
+         System.out.println("addJob: Wrong format");
         try{
             employer.addJob("Math teacher"); //only title
         }
@@ -103,12 +108,14 @@ public class EmployerTest {
      */
     @Test
     public void testScheduleInterviewGoodDate(){
+        System.out.println("scheduleInterview: Good date");
         Interview interview = Employer.scheduleInterview(1, goodDate);
         assertNotNull(interview);
     }
     
     @Test
     public void testScheduleInterviewOldDate(){
+        System.out.println("scheduleInterview: Old date");
         Interview interview = Employer.scheduleInterview(2, oldDate);
         assertNull(interview);
     }

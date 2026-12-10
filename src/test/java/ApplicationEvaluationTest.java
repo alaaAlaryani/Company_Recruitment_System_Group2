@@ -21,7 +21,7 @@ public class ApplicationEvaluationTest {
         System.out.println("differentiate: Full match");
 
         Application app = new Application(1, 201, 101,
-                "Java, Python, SQL, HTML, CSS, PHP, C++, Kotlin, Swift, Ruby");
+                "Java, Python, SQL, HTML, CSS, Git, C++, OOP, Testing, Problem Solving");
 
         double expResult = 100.0;
         String expStatus = "Accepted";

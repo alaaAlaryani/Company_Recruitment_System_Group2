@@ -12,13 +12,14 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 import java.util.Date;
+import java.io.PrintWriter;
 
 public class Main {
 
     public static void main(String[] args) throws FileNotFoundException {
         Scanner input = new Scanner(new File("input.txt"));
         int userType = 0;
-        
+        PrintWriter output = new PrintWriter(new File("output.txt"));
         /**
         * data to help for implementation:
         */
@@ -30,11 +31,11 @@ public class Main {
         
 
         while (userType != 3) {
-            System.out.println("================================");
-            System.out.println("Are you:");
-            System.out.println("1. Employer");
-            System.out.println("2. Applicant");
-            System.out.println("3. Exit");
+            output.println("================================");
+            output.println("Are you:");
+            output.println("1. Employer");
+            output.println("2. Applicant");
+            output.println("3. Exit");
             userType = Integer.parseInt(input.nextLine());
 
             if (userType == 1) {
@@ -42,70 +43,70 @@ public class Main {
                 int choice = 0;
 
                 while (choice != 4) {
-                    System.out.println("--------------------------------");
-                    System.out.println("1. Add job");
-                    System.out.println("2. Schedule interview");
-                    System.out.println("3. Request differentiate");
-                    System.out.println("4. Back");
+                    output.println("--------------------------------");
+                    output.println("1. Add job");
+                    output.println("2. Schedule interview");
+                    output.println("3. Request differentiate");
+                    output.println("4. Back");
                     choice = Integer.parseInt(input.nextLine());
 
-                    System.out.println("--------------------------------");
+                    output.println("--------------------------------");
                     if (choice == 1) {
-                        System.out.println("Enter the job details:"
+                        output.println("Enter the job details:"
                                 + "\nFormat should be jobID*title*description*requirements*salary"
                                 + "\nIf more than one requirement, add ',' between them");
                         String details = input.nextLine();
                         try {
                             Job job = employer.addJob(details);
-                            System.out.println("Job was added successfully");
-                            System.out.println("ID: " + job.getjobId());
-                            System.out.println("Title: " + job.getTitle());
-                            System.out.println("Description: " + job.getDescription());
-                            System.out.println("Requirements: " + job.getRequirements());
-                            System.out.println("Salary: " + job.getSalary());
+                            output.println("Job was added successfully");
+                            output.println("ID: " + job.getjobId());
+                            output.println("Title: " + job.getTitle());
+                            output.println("Description: " + job.getDescription());
+                            output.println("Requirements: " + job.getRequirements());
+                            output.println("Salary: " + job.getSalary());
                         } catch (IllegalArgumentException e) {
-                            System.out.println("Error: " + e.getMessage());
+                            output.println("Error: " + e.getMessage());
                         }
 
                     } else if (choice == 2) {
-                        System.out.println("Enter applicant ID:");
+                        output.println("Enter applicant ID:");
                         int applicantID = Integer.parseInt(input.nextLine());
-                        System.out.println("Enter interview date (yyyy-MM-dd):");
+                        output.println("Enter interview date (yyyy-MM-dd):");
                         Date date = java.sql.Date.valueOf(input.nextLine());
                         employer.scheduleInterview(applicantID, date);
-                        System.out.println("Interview successfully scheduled");
-                        System.out.println("Applicant ID: " + employer.getEmployerId());
-                        System.out.println("Interview date (yyyy-MM-dd): " + date);
+                        output.println("Interview successfully scheduled");
+                        output.println("Applicant ID: " + employer.getEmployerId());
+                        output.println("Interview date (yyyy-MM-dd): " + date);
 
                     } else if (choice == 3) {
-                        System.out.println("Enter job ID:");
+                        output.println("Enter job ID:");
                         int jobID = Integer.parseInt(input.nextLine());
                         employer.requestDifferentiate(jobID);
-                        System.out.println("Differentiate requested successfully for " + jobID + " (jobID)");
-                        System.out.println("List of applicant and their status: ");
+                        output.println("Differentiate requested successfully for " + jobID + " (jobID)");
+                        output.println("List of applicant and their status: ");
                         for (Application application : Application.getApplications()){
-                            System.out.println("Applicant ID: "+application.getApplicantID() +" Status: "+ application.getStatus());
+                            output.println("Applicant ID: "+application.getApplicantID() +" Status: "+ application.getStatus());
                         }
                     }
                 }
 
             } else if (userType == 2) {
-                System.out.println("Enter your applicant ID:");
+                output.println("Enter your applicant ID:");
                 int applicantID = Integer.parseInt(input.nextLine());
-                System.out.println("Enter your CV:");
+                output.println("Enter your CV:");
                 String cv = input.nextLine();
 
                 Applicant applicant = new Applicant(applicantID, cv);
                 applicant.applyForJob(applicantID, cv);
-                System.out.println("Application submitted successfully");
-                System.out.println("Applicant ID: " + applicant.getApplicantID());
-                System.out.println("CV: " + applicant.getCV());
+                output.println("Application submitted successfully");
+                output.println("Applicant ID: " + applicant.getApplicantID());
+                output.println("CV: " + applicant.getCV());
 
             } else if (userType != 3) {
-                System.out.println("Invalid choice");
+                output.println("Invalid choice");
             }
         }
-        System.out.println("Goodbye");
+        output.println("Goodbye");
     }
 
 }
